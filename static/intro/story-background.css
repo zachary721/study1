@@ -1,0 +1,158 @@
+:root {
+  --story-blue: #142640;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 79% 36%, #13264d, transparent 64%),
+    var(--intro-ink);
+}
+
+.hero-backdrop::before,
+.hero-backdrop::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.hero-backdrop::before {
+  background-image:
+    linear-gradient(#90baff26 1px, transparent 1px),
+    linear-gradient(90deg, #90baff26 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(ellipse at 78% 49%, #000 5%, transparent 74%);
+}
+
+.hero-backdrop__beams {
+  position: absolute;
+  inset: -53% -26% -27% 36%;
+  background: linear-gradient(
+    90deg,
+    transparent 13%, #155eff0d 18%, #3d79ff43 24%, #82b6ff80 27.5%,
+    #b1d6ffa6 27.8%, #4b95ff16 29%, transparent 33%,
+    transparent 35%, #3b74ff21 40%, #5d97ff8a 46.5%, #c4dcffb2 47%,
+    #72a6ff32 47.5%, transparent 51%,
+    transparent 57%, #2f6dff27 62%, #83b5ff7a 67%, #3977ff0f 68%, transparent 75%
+  );
+  mask-image: radial-gradient(ellipse at 47% 49%, #000 5%, #000b 47%, transparent 75%);
+  transform: translate3d(var(--light-x, 0px), var(--light-y, 0px), 0) rotate(29deg);
+  transition: transform .65s cubic-bezier(.18, .76, .26, 1);
+}
+
+.hero-backdrop::after {
+  background:
+    linear-gradient(0deg, var(--intro-ink) 0%, transparent 29%),
+    linear-gradient(90deg, #080a0e9c, transparent 63%);
+}
+
+.guide {
+  background-color: #000;
+}
+
+.chapter-transition {
+  height: clamp(90px, 17svh, 185px);
+  background: linear-gradient(#000, #080f1b 42%, var(--story-blue));
+}
+
+.technology {
+  background-color: var(--story-blue);
+}
+
+.inspiration {
+  position: relative;
+  isolation: isolate;
+  background: linear-gradient(var(--story-blue), var(--intro-ink) 90%);
+}
+
+.inspiration::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  content: "";
+  background:
+    linear-gradient(105deg, #050c17c4, #06102144 74%),
+    url("story-paint-light.webp") center 42% / cover no-repeat;
+  mask-image: linear-gradient(transparent, #000 24% 62%, transparent);
+}
+
+.footer {
+  position: relative;
+  isolation: isolate;
+  background: #0a1022;
+  view-timeline-name: --footer-view;
+}
+
+.footer-backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 78% 56%, #1d2763, transparent 69%);
+}
+
+.footer-backdrop__burst {
+  position: absolute;
+  inset: -20%;
+  background:
+    radial-gradient(ellipse at 72% 56%, #d0f4ffbc, #79bbf794 4%, #5246ed5c 15%, transparent 51%),
+    conic-gradient(from 4deg at 72% 56%,
+      transparent, #687cf54d 15deg, transparent 24deg 45deg,
+      #6dddff85 50deg, #526dff59 55deg, transparent 72deg 92deg,
+      #8278f155 105deg, transparent 117deg 139deg,
+      #598bf76b 144deg, #aa7ffc43 153deg, transparent 166deg 194deg,
+      #577bfa4e 206deg, transparent 226deg 246deg,
+      #726bff70 257deg, #48c7ff68 266deg, transparent 278deg 303deg,
+      #569bff6b 311deg, #a398ff42 329deg, transparent 345deg),
+    repeating-conic-gradient(from 5deg at 72% 56%,
+      transparent 0deg 9deg, #97d4ff36 10deg, #97d4ff09 12deg, transparent 15deg 19deg);
+  mask-image: radial-gradient(ellipse at 71% 55%, #000 2%, #000d 39%, transparent 73%);
+  transform: translate3d(var(--light-x, 0px), var(--light-y, 0px), 0);
+  transition: transform .8s cubic-bezier(.18, .76, .26, 1);
+}
+
+.footer-backdrop::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    linear-gradient(180deg, var(--intro-ink), transparent 25% 74%, #080a0ef5),
+    linear-gradient(90deg, #080d1dcc 5%, transparent 95%);
+}
+
+@keyframes arrival-light {
+  from { opacity: .4; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .footer-backdrop__burst {
+      animation: arrival-light linear both;
+      animation-timeline: --footer-view;
+      animation-range: entry 0% entry 85%;
+    }
+  }
+}
+
+@media (max-width: 600px) {
+  .hero-backdrop::before { background-size: 38px 38px; }
+  .hero-backdrop__beams { inset: -28% -56% -14% 25%; }
+  .footer-backdrop__burst { inset: -8% -26% -8% -49%; }
+}
+
+@media print {
+  .hero-backdrop, .chapter-transition, .inspiration::before, .footer-backdrop { display: none; }
+  .guide, .technology, .inspiration, .footer { background: none; }
+}

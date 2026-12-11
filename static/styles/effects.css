@@ -1,0 +1,11 @@
+.top nav a{transform-origin:center;touch-action:manipulation}
+.top nav a svg{transition:color .2s}
+.home-plan .chip,.home-plan .primary{touch-action:manipulation}
+
+.chat-head .new-chat-icon{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--line);border-radius:10px;background:white;color:var(--muted);padding:8px}
+.chat-head .new-chat-icon svg{width:20px;height:20px}
+.chat-head .new-chat-icon:hover:not(:disabled){background:var(--accent-soft);color:var(--accent);border-color:var(--mist-blue)}
+.chat-head .new-chat-icon:disabled{opacity:.4;cursor:default}
+@media(prefers-reduced-motion:reduce){
+  .top nav a,.home-plan button{transform:none!important}
+}

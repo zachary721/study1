@@ -1,0 +1,19 @@
+.explore-heading{align-items:flex-start;gap:14px;flex-wrap:wrap}
+.explore-heading h2{flex:1;min-width:0;overflow-wrap:anywhere}
+.refresh-control{display:grid;justify-items:end;gap:5px;max-width:min(260px,100%);margin-left:auto;text-align:right;min-width:0}
+.refresh-control-button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;padding:7px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--accent);font-size:12px;font-weight:650;line-height:1.4;white-space:nowrap;transition:transform .16s ease-out,background-color .16s ease-out,border-color .16s ease-out}
+.refresh-control-button:hover:enabled{background:var(--accent-soft);border-color:var(--mist-blue)}
+.refresh-control-button:active:enabled{transform:scale(.97)}
+.refresh-control-button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.refresh-control-button:disabled{opacity:1;background:var(--surface);color:var(--muted);cursor:wait}
+.refresh-control-icon{display:inline-flex;flex:none}
+.refresh-control-icon svg{width:15px;height:15px}
+.refresh-control[data-state=busy] .refresh-control-icon{animation:recommendation-refresh .85s linear infinite}
+.refresh-control-status,.refresh-control-time{display:block;max-width:100%;font-size:11px;line-height:1.55;font-weight:400;overflow-wrap:anywhere}
+.refresh-control-status{color:var(--muted)}.refresh-control-time{color:var(--muted);font-variant-numeric:tabular-nums}
+.refresh-control[data-state=error] .refresh-control-status{color:#9c2d20}
+.refresh-control [hidden]{display:none}
+.events-snapshot-note{margin-top:7px;font-size:12px;line-height:1.6;color:var(--muted)}
+@keyframes recommendation-refresh{to{transform:rotate(360deg)}}
+@media(max-width:540px){.explore-heading{gap:10px}.refresh-control{max-width:min(220px,100%)}.refresh-control-button{min-height:35px;padding-inline:10px}}
+@media(prefers-reduced-motion:reduce){.refresh-control-button{transition:none}.refresh-control-button:active:enabled{transform:none}.refresh-control[data-state=busy] .refresh-control-icon{animation:none}}

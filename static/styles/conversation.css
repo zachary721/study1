@@ -1,0 +1,59 @@
+/* Conversation and date navigation */
+.trip-sidebar *, .trip-sidebar *::before, .trip-sidebar *::after {animation:none;transition:none}
+.rail-days{padding:2px 1px}
+.rail-days button{padding:11px 12px 11px 24px;color:var(--muted);font-weight:450;background:var(--white)}
+.rail-days button,.rail-days button:hover,.rail-days button:active,.rail-days button:focus{background:transparent;outline:none;box-shadow:none;border:0}
+.rail-days button[aria-pressed=true]{color:var(--accent);font-weight:740}
+.rail-days button:focus-visible span{text-decoration:underline;text-underline-offset:4px}
+.chat-panel{color:var(--ink)}
+.chat-head{background:var(--white)}
+.chat-head span{background:var(--accent-soft);color:var(--accent)}
+.chat-head h1,.chat-scroll h2{color:var(--ink);text-wrap:balance}
+.chat-panel .assistant-chat{padding:0;background:var(--white)}
+.chat-panel .chat-scroll{padding:0}
+.chat-panel .chat-note{margin:20px 20px 14px}
+.chat-scroll:has(.chat-messages) .chat-note{display:none}
+.chat-scroll h2,.chat-panel .assistant-prompts{margin-inline:20px}
+.chat-panel .chat-messages{display:block}
+.chat-panel .chat-message{position:relative;border-radius:0;border:0;padding:18px 16px 18px 65px;max-width:none;width:100%;text-align:left;min-height:64px}
+.chat-panel .chat-message.user{background:var(--white)}
+.chat-panel .chat-message.assistant{background:var(--surface);box-shadow:inset 3px 0 var(--mist-blue)}
+.chat-panel .chat-message p{margin:0;color:var(--ink);font-size:15px;line-height:1.7;text-wrap:pretty}
+.chat-avatar{display:grid;place-items:center;position:absolute;top:16px;left:16px;width:33px;height:33px;border-radius:50%;background:var(--action);color:var(--white);font-size:14px;font-weight:bold}
+.assistant .chat-avatar{background:var(--accent-soft);color:var(--accent)}.chat-avatar svg{width:19px;height:19px}
+.chat-panel .chat-place{border-color:var(--line)}
+.chat-panel .place-name,.chat-panel .textbtn,.chat-panel .source-details summary{color:var(--accent)}
+.chat-panel .quiet:hover,.chat-panel .chip:hover{background:var(--accent-soft)}
+.chat-panel #assistant-form:not(.prompt-island){margin:8px 16px 15px;border:0;border-radius:12px;box-shadow:0 5px 20px #10182818;background:white}
+
+.chat-panel #assistant-form:not(.prompt-island) textarea,.chat-panel #assistant-form:not(.prompt-island) textarea:focus,.chat-panel #assistant-form:not(.prompt-island) textarea:focus-visible{outline:0;box-shadow:none;border:0;color:var(--ink);caret-color:var(--accent);resize:none}
+.chat-panel #assistant-form:not(.prompt-island) button{border:0;background:var(--action)}
+@media(max-width:760px){
+.trip-sidebar:has(.rail-days){padding-bottom:44px}
+.trip-sidebar .rail-days{position:absolute;bottom:2px;left:8px;right:8px;display:flex;overflow-x:auto;gap:3px;padding:0;background:white}
+.trip-sidebar .rail-days button{flex:none;font-size:12px;padding:6px 9px}
+}
+.time-heading{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;font-size:14px}
+.time-heading output{color:var(--accent);font-weight:700;font-variant-numeric:tabular-nums}
+.time-hint{font-size:12px;margin:0 0 8px;color:var(--muted)}
+.time-scroll{height:clamp(150px,29vh,305px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:9px;background:var(--white)}
+.time-track{position:relative;height:1440px;margin:0 9px 0 51px;background:repeating-linear-gradient(to bottom,var(--line) 0 1px,transparent 1px 30px,var(--surface) 30px 31px,transparent 31px 60px)}
+.hour-tick{position:absolute;left:-44px;font-size:11px;font-variant-numeric:tabular-nums;color:var(--muted);pointer-events:none}
+.time-block,.booked-layer span{position:absolute;inset-inline:3px;border-radius:6px;padding-inline:9px;box-sizing:border-box;overflow:hidden}
+.booked-layer span{background:var(--surface);border-left:3px solid #aeb9cb;color:var(--muted);font-size:12px}
+.time-block{background:var(--accent-soft);border-left:4px solid var(--mist-blue);color:var(--accent);font-weight:700;display:grid;align-content:center;font-variant-numeric:tabular-nums}
+.block-caption{font-size:12px;pointer-events:none}
+.time-block button{position:absolute;left:0;right:0;width:100%;height:50%;max-height:18px;cursor:ns-resize;touch-action:none;border:0;padding:0;background:transparent}
+.time-block button:first-child{top:0}.time-block button:last-child{bottom:0}
+.time-block button::after{content:'';position:absolute;left:calc(50% - 15px);height:3px;width:30px;border-radius:3px;background:var(--accent)}
+.time-block button:first-child::after{top:2px}.time-block button:last-child::after{bottom:2px}
+.time-block button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.time-block[hidden]{display:none}
+
+.chat-panel .chat-message.user,.chat-panel .chat-message.assistant{display:block;margin:0;border-radius:0}
+.chat-panel .chat-message .answer-paragraph{margin:0 0 .75em;line-height:1.65}
+.chat-panel .chat-message .answer-paragraph:last-child{margin-bottom:0}
+.chat-panel .answer-link{display:inline;border:0;background:transparent;color:var(--accent);text-align:left;font:inherit;padding:0}
+.chat-panel .answer-link:hover{text-decoration:underline}
+.chat-panel .chat-place{padding-block:8px;color:var(--ink)}.chat-panel .chat-place small{color:var(--muted)}
+.chat-panel .chat-place .quiet{border-color:var(--line);color:var(--accent);background:var(--white)}

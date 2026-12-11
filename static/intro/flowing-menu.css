@@ -1,0 +1,126 @@
+.city-menu-title {
+  margin-bottom: 18px;
+  color: var(--intro-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.flowing-menu {
+  --menu-bg: #060e1b89;
+  --menu-text: var(--intro-paper);
+  --marquee-bg: #eaf2fe;
+  --marquee-text: var(--intro-ink);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  height: 600px;
+  background: var(--menu-bg);
+  box-shadow: inset 0 0 0 1px var(--intro-line);
+  color: var(--menu-text);
+  font-size: clamp(36px, 5.7vw, 64px);
+}
+
+.flowing-menu__list,
+.flowing-menu__band {
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  height: 100%;
+}
+
+.flowing-menu__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.flowing-menu__list li {
+  position: relative;
+  box-shadow: inset 0 -1px rgba(255, 255, 255, .14);
+}
+
+.flowing-menu__list button {
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  font-weight: 550;
+  line-height: 1.1;
+}
+
+.flowing-menu__list button:focus-visible {
+  outline: none;
+}
+
+.flowing-menu__list li:has(button:focus-visible)::after {
+  position: absolute;
+  z-index: 2;
+  inset: 4px;
+  content: "";
+  outline: 2px solid var(--intro-accent);
+  pointer-events: none;
+}
+
+.flowing-menu__band {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  clip-path: inset(50% 0 50% 0);
+  transition: clip-path .5s cubic-bezier(.2, .9, .2, 1);
+  background: var(--marquee-bg);
+  color: var(--marquee-text);
+}
+
+.flowing-menu__band-following {
+  transition-duration: .22s;
+}
+
+.flowing-menu__row {
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.flowing-menu__track,
+.flowing-menu__group,
+.flowing-menu__part {
+  display: flex;
+  flex: none;
+  align-items: center;
+  white-space: nowrap;
+}
+
+.flowing-menu__track {
+  animation: flowing-menu-marquee var(--marquee-duration, 15s) linear infinite paused;
+}
+
+.flowing-menu__row.is-current .flowing-menu__track {
+  animation-play-state: running;
+}
+
+.flowing-menu__part {
+  gap: .48em;
+  padding-inline: .48em;
+  line-height: 1.1;
+}
+
+.flowing-menu__part img {
+  width: clamp(112px, 17vw, 180px);
+  height: clamp(48px, 7.7vw, 82px);
+  object-fit: cover;
+  border-radius: 999px;
+  background: #e0e6ef;
+  filter: grayscale(1);
+}
+
+@keyframes flowing-menu-marquee {
+  to { transform: translateX(-50%); }
+}
+
+@media (max-width: 600px) {
+  .flowing-menu { height: clamp(360px, 70svh, 480px); }
+}
+
+@media print {
+  .flowing-menu { height: auto; background: none; color: #111; }
+  .flowing-menu__band { display: none; }
+}

@@ -1,0 +1,175 @@
+.journey-stop .stop-pin {
+  left:-20px;
+  width:38px;
+  height:25px;
+  border:2px solid white;
+  border-radius:999px;
+  background:var(--accent-soft);
+  color:var(--accent);
+  transform:none;
+}
+
+.journey-stop .stop-pin b {
+  transform:none;
+  font-size:12px;
+  font-variant-numeric:tabular-nums;
+}
+
+.itinerary-overview {
+  position:absolute;
+  z-index:3;
+  top:52px;
+  left:14px;
+  padding:4px 9px;
+  border:1px solid var(--line);
+  border-radius:7px;
+  background:#fff;
+  color:var(--accent);
+  box-shadow:0 2px 8px #22385924;
+  font-size:12px;
+  line-height:1.4;
+}
+
+.itinerary-overview:hover:not(:disabled) {background:var(--accent-soft)}
+.itinerary-overview:focus-visible {outline:2px solid var(--accent);outline-offset:2px}
+.itinerary-map .map-info {max-height:43%}
+
+.leaflet-marker-icon.itinerary-pin {pointer-events:none}
+
+.itinerary-pin-leader {
+  position:absolute;
+  top:50%;
+  left:50%;
+  display:none;
+  width:var(--pin-leader-length,0px);
+  height:1px;
+  background:var(--accent);
+  box-shadow:0 0 1px 1px #fff;
+  transform:rotate(var(--pin-leader-angle,0rad));
+  transform-origin:left center;
+}
+
+.itinerary-pin[data-shifted] .itinerary-pin-leader {display:block}
+.itinerary-pin-leader::before {
+  content:"";
+  position:absolute;
+  top:-2px;
+  left:-2px;
+  width:5px;
+  height:5px;
+  border:1px solid #fff;
+  border-radius:50%;
+  background:var(--accent);
+}
+
+.itinerary-pin-content {
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  pointer-events:auto;
+  transform:translate(var(--pin-x,0px),var(--pin-y,0px));
+}
+
+.itinerary-pin-number {
+  display:grid;
+  place-items:center;
+  width:100%;
+  height:100%;
+  border:2px solid #fff;
+  border-radius:999px;
+  background:var(--green);
+  color:#fff;
+  box-shadow:0 2px 5px #17312459;
+  font:750 12px/1 system-ui,sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+
+.itinerary-pin-number.pin-restaurant {background:#efbd42;color:#382a0b}
+.itinerary-pin-number.pin-external {background:#8656c6;color:#fff}
+.itinerary-pin[data-selected] .itinerary-pin-number,
+.itinerary-pin:focus-visible .itinerary-pin-number {outline:2px solid var(--accent);outline-offset:2px}
+
+.itinerary-pin-name {
+  position:absolute;
+  left:50%;
+  bottom:calc(100% + 4px + var(--label-rise,0px));
+  transform:translateX(-50%);
+  max-width:148px;
+  padding:2px 6px;
+  border:1px solid var(--line);
+  border-radius:5px;
+  background:#fff;
+  color:var(--ink);
+  box-shadow:0 2px 5px #20385826;
+  font-size:11px;
+  font-weight:700;
+  line-height:14px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  pointer-events:none;
+}
+
+.itinerary-pin-content::after {
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:100%;
+  height:calc(4px + var(--label-rise,0px));
+  border-left:1px solid #6882a9;
+  pointer-events:none;
+}
+
+.itinerary-pin[data-crowded]:not(:hover):not(:focus-within):not([data-selected]) .itinerary-pin-name,
+.itinerary-pin[data-crowded]:not(:hover):not(:focus-within):not([data-selected]) .itinerary-pin-content::after {
+  visibility:hidden;
+}
+
+.itinerary-pin:hover,
+.itinerary-pin:focus-visible {z-index:10000!important}
+
+.itinerary-scale {
+  display:grid;
+  justify-items:start;
+  gap:2px;
+  padding:3px;
+  color:#364759;
+  background:#fffffff1;
+  border-radius:4px;
+  font:600 11px/1 system-ui,sans-serif;
+}
+
+.itinerary-scale-rule {
+  position:relative;
+  display:block;
+  height:5px;
+  border-block-end:2px solid currentColor;
+  box-shadow:inset 1px 0 currentColor,inset -1px 0 currentColor;
+}
+
+.itinerary-scale[data-continues] .itinerary-scale-rule {
+  box-shadow:inset 1px 0 currentColor;
+}
+
+.itinerary-scale[data-continues] .itinerary-scale-rule::after {
+  content:"";
+  position:absolute;
+  right:0;
+  bottom:-3px;
+  width:5px;
+  height:5px;
+  border-right:1px solid currentColor;
+  border-top:1px solid currentColor;
+  transform:rotate(45deg);
+}
+
+@media (max-width:760px) {
+  .itinerary-map .map-info {max-height:52%}
+  .itinerary-pin-name {max-width:120px}
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .itinerary-map .leaflet-zoom-animated,
+  .itinerary-map .leaflet-tile {transition:none!important}
+}

@@ -1,0 +1,94 @@
+/* The textarea owns selection, input, IME and scrolling. This inert copy only
+   supplies ink, keeping URLs blue without editing the user's text. */
+.prompt-editor{position:relative;isolation:isolate;margin-bottom:14px;min-width:0;font-size:15px;line-height:24px}
+.chat-panel #assistant-form.prompt-bar .prompt-editor textarea,
+.prompt-highlight{
+  font:inherit;letter-spacing:inherit;text-align:start;tab-size:8;
+  white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;
+}
+.chat-panel #assistant-form.prompt-bar .prompt-editor textarea{
+  position:relative;z-index:1;display:block;width:100%;margin:0;padding:0;
+  background:transparent;color:transparent;caret-color:var(--accent);
+  -webkit-text-fill-color:transparent;
+}
+.chat-panel #assistant-form.prompt-bar .prompt-editor textarea::placeholder{color:var(--muted);-webkit-text-fill-color:var(--muted)}
+.chat-panel #assistant-form.prompt-bar .prompt-editor textarea::selection{background:#85ace866;color:transparent}
+.prompt-highlight{position:absolute;inset:0;z-index:0;overflow:hidden;pointer-events:none;color:var(--ink)}
+.prompt-url{color:var(--accent)}
+.prompt-editor[data-composing] .prompt-highlight{visibility:hidden}
+.chat-panel #assistant-form.prompt-bar .prompt-editor[data-composing] textarea{color:var(--ink);-webkit-text-fill-color:var(--ink)}
+.prompt-fetch-panel{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.prompt-fetch-panel[hidden],.prompt-fetch-choices[hidden],.prompt-fetch-summary button[hidden],.ai-dialog [data-search-provider][hidden]{display:none}
+.prompt-fetch-summary{display:flex;align-items:center;flex-wrap:wrap;gap:5px 8px;color:var(--muted);font-size:11px;line-height:1.6}
+.prompt-fetch-summary>[data-fetch-hint]{flex:1 1 170px;min-width:0}
+.chat-panel #assistant-form.prompt-bar .prompt-fetch-summary button{
+  padding:2px 3px;font-size:11px;line-height:1.6;color:var(--muted);background:transparent;
+}
+.chat-panel #assistant-form.prompt-bar .prompt-fetch-summary [data-enable-fetch]{color:var(--accent)}
+.chat-panel #assistant-form.prompt-bar .prompt-fetch-toggle{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.prompt-fetch-toggle>[aria-hidden]{display:inline-block;transition:transform .18s ease}
+.prompt-fetch-toggle[aria-expanded=true]>[aria-hidden]{transform:rotate(180deg)}
+.prompt-fetch-choices{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:9px}
+.chat-panel #assistant-form.prompt-bar .prompt-fetch-choices button{
+  padding:5px 10px;border:1px solid transparent;font-size:12px;line-height:1.4;color:var(--muted);
+  background:transparent;border-radius:7px;
+}
+.chat-panel #assistant-form.prompt-bar .prompt-fetch-choices button[aria-checked=true]{background:var(--accent-soft);color:var(--accent);border-color:var(--mist-blue)}
+.chat-panel #assistant-form.prompt-bar .prompt-fetch-choices button:hover{background:var(--surface);color:var(--accent)}
+.prompt-sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+.search-providers{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px;padding:0;border:0;min-width:0}
+.search-providers label{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);cursor:pointer}
+.search-providers input{width:14px;height:14px;margin:0;accent-color:var(--accent)}
+.search-providers label:has(input:checked){color:var(--accent);font-weight:600}
+.prompt-source-context{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-top:12px;color:var(--muted);font-size:11px;line-height:1.6;font-variant-numeric:tabular-nums}
+.prompt-source-context>[data-prompt-mode]{font-weight:550}
+.chat-panel #assistant-form.prompt-bar .prompt-tools{column-gap:8px;row-gap:7px}
+.prompt-search-service{color:var(--muted)}
+.prompt-search-service[data-required=true][data-ready=false]{color:#755320}
+.prompt-source-explanation,.prompt-access-note{margin:5px 0 0;color:var(--muted);font-size:11px;line-height:1.65;text-wrap:pretty}
+.prompt-access-note{margin-top:8px}
+.prompt-source-explanation[hidden],.prompt-access-note[hidden],.ai-dialog [data-settings-section][hidden],[data-browser-session-slot][hidden]{display:none}
+.prompt-web:has(input:disabled){color:#a1a6b2;cursor:not-allowed}
+.chat-panel #assistant-form.prompt-bar .prompt-fetch-panel button:disabled{color:#a1a6b2;opacity:1;cursor:not-allowed}
+.ai-settings-switch{display:flex;gap:20px;padding:0 24px 20px;flex:none}
+.ai-settings-switch button{padding:0 0 7px;border:0;border-bottom:2px solid transparent;border-radius:0;background:transparent;color:var(--muted);font-size:13px}
+.ai-settings-switch button[aria-pressed=true]{border-bottom-color:var(--accent);color:var(--accent);font-weight:700}
+.ai-settings-switch button:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+.ai-dialog h2{text-wrap:balance}
+.ai-dialog .ai-search-section[data-settings-section]{border:0;margin:0;padding:0}
+.ai-dialog .search-providers{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-bottom:20px}
+.ai-dialog .search-providers label{align-items:flex-start;gap:7px;font-size:12px;line-height:1.4}
+.ai-dialog .search-providers input{flex:none;margin-top:1px}
+.search-providers small{display:block;margin-top:4px;font-size:11px;font-weight:400;color:var(--muted)}
+.search-providers small[data-ready=true]{color:#28674d}
+.settings-field-help,.settings-direct-note{margin:9px 0 0;font-size:12px;line-height:1.7;color:var(--muted);text-wrap:pretty}
+.settings-direct-note{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+[data-browser-session-slot]{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+.prompt-session-head{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted)}
+.chat-panel #assistant-form.prompt-bar [data-reader-refresh]{padding:0;font-size:11px;color:var(--accent);background:transparent}
+.prompt-session-row{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:9px}
+.prompt-session-row[hidden]{display:none}
+.prompt-session-row>div{flex:1;min-width:0}
+.prompt-session-row strong{display:block;font-size:12px;font-weight:550;color:var(--ink)}
+.prompt-session-row [data-reader-state]{display:block;margin-top:2px;font-size:11px;line-height:1.6;color:var(--muted);text-wrap:pretty}
+.chat-panel #assistant-form.prompt-bar [data-open-reader]{flex:none;padding:5px 0;font-size:11px;line-height:1.5;color:var(--accent);background:transparent;white-space:nowrap}
+.chat-panel #assistant-form.prompt-bar [data-browser-session-slot] button:disabled{color:#a1a6b2;cursor:not-allowed;opacity:1}
+.prompt-session-help,.prompt-session-notice{margin:8px 0 0;font-size:11px;line-height:1.6;text-wrap:pretty;color:var(--muted)}
+.prompt-session-notice{color:var(--accent)}
+.prompt-session-notice[hidden]{display:none}
+@media(max-width:480px){
+  .prompt-editor{font-size:16px}
+  .prompt-fetch-summary{gap:5px}
+  .prompt-fetch-summary>[data-fetch-hint]{flex-basis:170px}
+  .prompt-fetch-toggle{margin-left:auto}
+  .chat-panel #assistant-form.prompt-bar .prompt-fetch-choices button{padding:6px 10px}
+  .ai-settings-switch{padding:0 18px 18px}
+  .prompt-source-context{gap:3px 10px}
+}
+@media(forced-colors:active){
+  .prompt-highlight{display:none}
+  .chat-panel #assistant-form.prompt-bar .prompt-editor textarea{color:CanvasText;-webkit-text-fill-color:CanvasText;caret-color:CanvasText}
+  .chat-panel #assistant-form.prompt-bar .prompt-editor textarea::selection{color:HighlightText;background:Highlight}
+  .chat-panel #assistant-form.prompt-bar .prompt-fetch-choices button[aria-checked=true]{outline:1px solid Highlight}
+}
+@media(prefers-reduced-motion:reduce){.prompt-fetch-toggle>[aria-hidden]{transition:none}}

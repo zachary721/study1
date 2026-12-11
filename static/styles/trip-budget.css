@@ -1,0 +1,209 @@
+.trip-budget {
+  display: grid;
+  gap: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.trip-budget h2 {
+  text-wrap: balance;
+}
+
+.trip-budget p {
+  text-wrap: pretty;
+}
+
+.budget-summary {
+  padding: clamp(17px, 2.4vw, 28px);
+  border-radius: var(--r);
+  background: var(--action);
+  color: var(--white);
+}
+
+.budget-summary-head, .budget-difference {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+
+.budget-summary h2 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.budget-summary h2 svg {
+  color: var(--mist-blue);
+}
+
+.budget-ratio {
+  padding: 3px 9px;
+  border-radius: 20px;
+  background: #ffffff1c;
+  color: #edf3ff;
+  font-size: 12px;
+}
+
+.budget-metrics {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 18px 0 14px;
+}
+
+.budget-metrics dt, .budget-difference {
+  color: #d5ddeb;
+  font-size: 12px;
+}
+
+.budget-metrics dd {
+  margin: 2px 0 0;
+  font-size: 19px;
+  font-weight: 750;
+}
+
+.budget-summary .budget-total {
+  margin-top: 3px;
+  font-size: clamp(30px, 4vw, 50px);
+  font-weight: 800;
+  line-height: 1.12;
+  overflow-wrap: anywhere;
+}
+
+.budget-summary > .budget-total {
+  margin-top: 14px;
+}
+
+.budget-meter {
+  height: 8px;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #39465c;
+}
+
+.budget-meter span {
+  display: block;
+  width: var(--budget-fill);
+  height: 100%;
+  border-radius: inherit;
+  background: var(--mist-blue);
+}
+
+.budget-difference {
+  margin-top: 9px;
+}
+
+.budget-difference strong {
+  color: var(--white);
+  font-size: 14px;
+}
+
+.budget-summary .budget-over, .budget-summary .budget-over strong {
+  color: var(--cream);
+}
+
+.budget-meter .budget-over {
+  background: var(--cream);
+}
+
+.budget-costs, .budget-empty {
+  padding: 17px clamp(14px, 2.2vw, 24px);
+  border-radius: var(--r);
+  border: 1px solid var(--line);
+  background: var(--white);
+}
+
+.budget-costs h2, .budget-empty h2 {
+  font-size: 17px;
+}
+
+.budget-costs dl {
+  margin: 5px 0 0;
+}
+
+.budget-expense, .budget-expense dt {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.budget-expense {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px 0;
+}
+
+.budget-expense + .budget-expense {
+  padding-bottom: 1px;
+  border-top: 1px solid var(--line);
+}
+
+.budget-expense dt, .budget-pending strong {
+  font-size: 14px;
+  font-weight: 750;
+}
+
+.budget-expense dt small {
+  display: block;
+  margin-top: 2px;
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.budget-expense-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.budget-expense dd {
+  margin: 0 0 0 auto;
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.budget-pending {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 3px 11px;
+  padding: 11px 14px;
+  border-left: 3px solid #bf9142;
+  border-radius: 7px;
+  background: var(--cream-soft);
+  color: #5c451b;
+}
+
+.budget-pending p, .budget-empty p, .budget-footnote {
+  font-size: 12px;
+}
+
+.budget-empty p, .budget-footnote {
+  color: var(--muted);
+}
+
+.budget-footnote {
+  padding-inline: 2px;
+}
+
+.budget-empty p {
+  margin: 6px 0 13px;
+}
+
+.budget-empty a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  font-weight: 650;
+}

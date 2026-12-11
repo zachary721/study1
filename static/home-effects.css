@@ -1,0 +1,12 @@
+.home-dither { position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.9; }
+.home-dither::after { content:""; position:absolute; inset:0; background:linear-gradient(90deg,#ffffffad 2%,#ffffff8c 34%,#ffffff0d 77%); }
+.clock-accessible { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.home-clock { min-height:177px; }
+.clock-city { margin-bottom:12px; }
+body:has(.home-shell) > .footer {display:none}
+.shell.home-shell { min-height:max(664px,calc(100svh - 72px)); }
+@media(max-width:650px) {
+  .home-clock {min-height:115px}
+  .clock-city {margin-bottom:9px}
+  .shell.home-shell {min-height:calc(100svh - 60px)}
+}

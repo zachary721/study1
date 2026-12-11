@@ -1,0 +1,19 @@
+{
+  "name": "travelai-prompt-bar",
+  "private": true,
+  "scripts": {
+    "build:home": "esbuild static/home-effects.jsx --bundle --format=esm --minify --jsx=automatic --outfile=static/dist/home-effects.js",
+    "build:prompt": "esbuild static/promptbar-entry.jsx --bundle --format=esm --minify --jsx=automatic --external:/static/prompt-sources.js* --outfile=static/dist/prompt-bar.js",
+    "build:list": "esbuild static/animatedlist-entry.jsx --bundle --format=esm --minify --jsx=automatic --outfile=static/dist/animated-list.js"
+  },
+  "dependencies": {
+    "@hugeicons/core-free-icons": "4.4.0",
+    "@hugeicons/react": "1.1.10",
+    "motion": "14.14.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

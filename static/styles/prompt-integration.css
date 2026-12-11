@@ -1,0 +1,36 @@
+.chat-panel #assistant-form.prompt-island{display:block;flex:none;margin:12px 18px 0;padding:0;border:0;background:transparent;box-shadow:none;min-width:0}
+.prompt-island [data-react-prompt]{min-width:0}
+.prompt-island .prompt-bar{--pb-muted:var(--muted,#515a6a);--pb-hover:var(--accent-soft,#eaf2fe)}
+.chat-panel .prompt-island .prompt-bar__input{min-height:28px;padding:0;font:inherit;line-height:22px}
+.prompt-island .prompt-bar__field{box-shadow:0 5px 22px #1c254109;border:1px solid var(--line,#e0e6ef);padding:16px;gap:14px;min-width:0}
+.prompt-island .prompt-bar:not([data-max]) .prompt-bar__field:focus-within{border-color:var(--mist-blue,#85ace8)}
+.prompt-island .prompt-bar__input::placeholder{color:var(--pb-muted)}
+.prompt-island .prompt-bar__bar{gap:5px;min-width:0}
+.prompt-island .prompt-bar__pick{font-size:12px;padding-inline:7px}
+.prompt-island .prompt-bar__send{width:34px;height:34px;border-radius:11px}
+.prompt-island .prompt-bar__menu{z-index:15;border:1px solid var(--line,#e0e6ef);max-height:min(320px,55dvh);overflow-y:auto}
+.prompt-island .prompt-bar__menu[data-kind=effort]{width:min(290px,100%);padding:14px}
+.prompt-island .prompt-bar:not([data-max]) .prompt-bar__effort-option[aria-pressed=true],
+.prompt-island .prompt-bar:not([data-max]) .prompt-bar__effort-level{color:var(--accent,#315d9c)}
+.prompt-island .prompt-bar:not([data-max]) .prompt-bar__effort-fill{background:var(--mist-blue,#85ace8)}
+.prompt-island .prompt-bar:not([data-max]) .prompt-bar__effort-thumb{background:var(--accent,#315d9c)}
+.prompt-island .prompt-bar[data-max] .prompt-bar__effort-option:last-child[aria-pressed=true]{color:#5e418c}
+.prompt-island .prompt-bar button:focus-visible,.prompt-island .prompt-bar__effort-track:focus-visible{outline-color:var(--accent,#315d9c)}
+.prompt-island-context{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:7px 6px 0;font-size:11px;color:var(--muted);line-height:1.6}
+.prompt-island-context button{display:inline-flex;align-items:center;gap:5px;border:0;background:transparent;padding:2px;color:var(--accent);font:inherit;border-radius:4px;cursor:pointer}
+.prompt-island-context button svg{width:13px;height:13px}
+.prompt-island-context button:hover{background:var(--accent-soft)}
+.prompt-island-context button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.prompt-island .prompt-feedback{margin:6px 6px 0;font-size:12px;color:#9d4b43;line-height:1.6}
+.prompt-island .prompt-feedback[hidden]{display:none}
+.prompt-island [data-browser-session-slot]{padding:10px 6px 0;margin-top:7px}
+.prompt-island .prompt-session-row button,.prompt-island [data-reader-refresh]{width:auto;height:auto;padding:3px;border:0;background:none;font-size:11px;color:var(--accent);border-radius:4px;cursor:pointer}
+.chat-image-attachment{display:inline-block;width:auto;max-width:min(240px,100%);max-height:180px;object-fit:contain;border-radius:8px;margin:4px 8px 8px 0}
+@media(max-width:480px){
+  .chat-panel #assistant-form.prompt-island{margin-inline:10px}
+  .prompt-island .prompt-bar__field{padding:12px}
+  .prompt-island .prompt-bar__pick{padding-inline:5px;font-size:11px}
+  .prompt-island .prompt-bar__bar{gap:1px}
+  .chat-panel .prompt-island .prompt-bar__input{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){.prompt-island .prompt-bar__field{transition:none}}

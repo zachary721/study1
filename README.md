@@ -162,5 +162,4 @@ AI 助手中，本轮联网推荐的未加入项目以紫色无数字标记显�
 | `data/travelai.sqlite3` | 本机运行数据，包含旅行、足迹及通过页面配置的 AI 设置。 |
 | `__pycache__/` | Python 自动生成的字节码缓存。 |
 
-摄影来自 Unsplash，包括[京都](https://images.unsplash.com/photo-1624253321171-1be53e12f5f4)、[成都大熊猫](https://images.unsplash.com/photo-1599625042924-a22b68c0e39a)、[杭州](https://images.unsplash.com/photo-1736772875229-3a5984e3877f)和[大理](https://images.unsplash.com/photo-1566138096103-457d9805929f)。地图使用本地 Leaflet。中国大陆地点优先使用高德街道底图并转换为 GCJ-02 坐标，OpenStreetMap 和 CARTO 使用 WGS84 坐标。服务只缓存用户浏览过且来源允许缓存的街道图块。缺少街道图块时，地图会尝试使用有效的低精度缓存或切换到随项目附带的区域地图，后者展示城市、河流和海岸线。区域图、城市标注和底图覆盖范围取自 [Natural Earth 公共领域地理数据](https://www.naturalearthdata.com/about/terms-of-use/)。
-
+摄影来自 Unsplash，包括[京都](https://images.unsplash.com/photo-1624253321171-1be53e12f5f4)、[成都大熊猫](https://images.unsplash.com/photo-1599625042924-a22b68c0e39a)、[杭州](https://images.unsplash.com/photo-1736772875229-3a5984e3877f)和[大理](https://images.unsplash.com/photo-1566138096103-457d9805929f)。地图使用本地 Leaflet。中国大陆地点优先使用高德街道底图并转换为 GCJ-02 坐标，OpenStreetMap 和 CARTO 使用 WGS84 坐标。服务只缓存用户浏览过且来源允许缓存的街道图块。缺少街道图块时，地图会尝试使用有效的低精度缓存或切换到随项目附带的区域地图，后者展示城市、河流�

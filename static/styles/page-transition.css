@@ -1,0 +1,80 @@
+@view-transition {
+  navigation: auto;
+}
+
+/* The header retains its position while the page beneath it changes scenes. */
+body > .top,
+body > .mast {
+  view-transition-name: travelai-header;
+}
+
+::view-transition-group(root),
+::view-transition-group(travelai-header) {
+  animation-duration: 560ms;
+  animation-timing-function: cubic-bezier(.22, .68, .17, 1);
+}
+
+::view-transition-old(root) {
+  animation: travelai-page-out 420ms cubic-bezier(.4, 0, .2, 1) both;
+}
+
+::view-transition-new(root) {
+  animation: travelai-page-in 560ms cubic-bezier(.22, .68, .17, 1) both;
+}
+
+::view-transition-old(travelai-header),
+::view-transition-new(travelai-header) {
+  animation-duration: 420ms;
+}
+
+@keyframes travelai-page-out {
+  to {
+    opacity: 0;
+    transform: translateY(-18px) scale(.99);
+  }
+}
+
+@keyframes travelai-page-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+    clip-path: inset(8% 0 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    clip-path: inset(0);
+  }
+}
+
+/* Older browsers use a short hand-off, with no additional dependency. */
+@media (prefers-reduced-motion: no-preference) {
+  .page-leaving body {
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: opacity 180ms ease, transform 180ms ease;
+  }
+
+  .page-entering body {
+    animation: travelai-fallback-in 260ms ease-out both;
+  }
+}
+
+@keyframes travelai-fallback-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}

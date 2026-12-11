@@ -1,0 +1,61 @@
+.sliced-waves {
+  --aurora-blue-origin: 92% 16%;
+  --aurora-cream-origin: 72% 35%;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 34% 36% at var(--aurora-cream-origin),
+      #f6dfaf75 0%, #f9edd158 43%, transparent 100%),
+    radial-gradient(ellipse 48% 55% at var(--aurora-blue-origin),
+      #aac8f59e 0%, #cfdef86e 47%, transparent 100%),
+    radial-gradient(ellipse 78% 48% at 54% -6%,
+      transparent 42%, #b7d0f35a 73%, #e4edfd6a 86%, transparent 100%),
+    radial-gradient(ellipse 48% 37% at 40% 0%,
+      #d9e7fc8a, transparent 100%);
+}
+
+.sliced-waves::before {
+  content: "";
+  position: absolute;
+  inset: -8% -5%;
+  background:
+    linear-gradient(102deg, #7d9ed577, #83a7e3a6 39%, #ecc77e9e 73%, #7697d284);
+  mask-image:
+    radial-gradient(ellipse 49% 10% at 40% 60%, #0009, transparent),
+    radial-gradient(ellipse 46% 10% at 50% 70%, #000d, transparent),
+    radial-gradient(ellipse 45% 10% at 59% 75%, #000d, transparent),
+    repeating-linear-gradient(90deg, #000 0 13px, #0000 13px 25px);
+  mask-composite: add, add, intersect;
+  transform: rotate(-7deg);
+}
+
+.sliced-waves-canvas {
+  position: absolute;
+  inset: 0;
+  display: none;
+  width: 100%;
+  height: 100%;
+}
+
+.sliced-waves.waves-ready::before {
+  content: none;
+}
+
+.sliced-waves.waves-ready .sliced-waves-canvas {
+  display: block;
+}
+
+@media (max-width:760px) {
+  .sliced-waves {
+    --aurora-blue-origin: 100% 31%;
+    --aurora-cream-origin: 76% 45%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sliced-waves.waves-ready::before { content: ""; }
+  .sliced-waves.waves-ready .sliced-waves-canvas { display: none; }
+}

@@ -1,0 +1,6 @@
+# Optional isolated reader environment; Python >=3.10 (prefer Python 3.11/3.12).
+# Install here, not into TravelAI's FastAPI environment.
+# python -m playwright install chromium
+crawl4ai>=0.9.6,<0.10
+scrapling[fetchers]>=0.5.2,<0.6
+beautifulsoup4>=4.12,<5

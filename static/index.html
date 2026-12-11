@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <style>@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="由你确认每一站的 AI 旅行规划。">
+  <title>TravelAI · 旅行规划</title>
+  <link rel="stylesheet" href="/static/assets/leaflet.css">
+  <link rel="stylesheet" href="/static/style.css?v=paper-blue-1">
+  <link rel="stylesheet" href="/static/styles/home.css?v=globe-flags-1">
+  <link rel="stylesheet" href="/static/dist/home-effects.css?v=3">
+  <link rel="stylesheet" href="/static/styles/planning.css?v=unified-home-1">
+  <link rel="stylesheet" href="/static/styles/itinerary-map.css?v=paper-blue-1">
+  <link rel="stylesheet" href="/static/styles/refresh-control.css?v=paper-blue-1">
+  <link rel="stylesheet" href="/static/styles/conversation.css?v=paper-blue-1">
+  <link rel="stylesheet" href="/static/styles/effects.css?v=travel-landing-1">
+  <link rel="stylesheet" href="/static/styles/history.css?v=travel-tapes-1">
+  <link rel="stylesheet" href="/static/styles/history-detail.css?v=travel-tapes-1">
+  <link rel="stylesheet" href="/static/styles/gooey-nav.css?v=capsule-2">
+  <link rel="stylesheet" href="/static/styles/page-transition.css?v=1">
+  <link rel="stylesheet" href="/static/styles/assistant.css?v=unified-home-1">
+  <link rel="stylesheet" href="/static/styles/prompt-sources.css?v=paper-blue-1">
+  <link rel="stylesheet" href="/static/dist/prompt-bar.css?v=paper-blue-1">
+  <link rel="stylesheet" href="/static/styles/enriched-place.css?v=paper-blue-1">
+  <link rel="stylesheet" href="/static/styles/trip-export.css?v=paper-blue-1">
+  <link rel="stylesheet" href="/static/styles/trip-budget.css?v=paper-blue-1">
+  <link rel="stylesheet" href="/static/dist/animated-list.css?v=models-1">
+  <link rel="stylesheet" href="/static/styles/ai-models.css?v=paper-blue-1">
+  <link rel="stylesheet" href="/static/styles/location-picker.css?v=paper-blue-1">
+  <script defer src="/static/assets/leaflet.js"></script>
+  <script defer src="/static/vendor/gsap.min.js"></script>
+  <script defer src="/static/vendor/marked.umd.js"></script>
+  <script defer src="/static/vendor/purify.min.js"></script>
+  <script type="module" src="/static/app.js?v=dither-clock-4"></script>
+  <script type="module" src="/static/gooey-nav.js?v=1"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="top-inner">
+      <a class="brand" href="#home"><span data-icon="compass"></span>Travel<span class="ai">AI</span></a>
+      <nav class="gooey-nav" aria-label="主导航">
+        <a href="#home" data-nav="home" aria-current="page">规划旅行</a>
+        <a href="#history" data-nav="history"><span data-icon="bookmark"></span>我的旅行</a>
+        <a href="/about" data-nav="intro">介绍</a>
+      </nav>
+    </div>
+  </header>
+  <main id="app"></main>
+  <footer class="footer"><span>TravelAI</span><a href="/about">认识 TravelAI ↗</a></footer>
+  <div id="notice" role="status" aria-live="polite"></div>
+</body>
+</html>
